@@ -5,7 +5,13 @@ import { createScene } from './scene.js';
 import { unlock, toggleMute, sfx } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
-const world = createScene($('game'));
+let world;
+try {
+  world = createScene($('game'));
+} catch (error) {
+  $('menu').innerHTML = '<h2>3D is unavailable</h2><p>This game needs WebGL. Turn on hardware acceleration or try another browser.</p>';
+  throw error;
+}
 const BEST_KEY = 'rooftop-buckets-best';
 
 const readBest = () => {
@@ -53,6 +59,7 @@ function finish() {
   sfx.buzzer();
   const best = Math.max(readBest(), match.score);
   writeBest(best);
+  $('best').textContent = best;
   $('final').textContent = match.score;
   $('summary').textContent =
     `${match.makes} of ${match.shots} shots made · longest streak ${match.best} · best score ${best}`;
