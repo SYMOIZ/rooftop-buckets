@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Rooftop Buckets: a 60-second 3D basketball shootout at dusk, playable in the browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23e8782a'/><path d='M16 2v28M2 16h28' stroke='%232a160c' stroke-width='2'/></svg>" />
+  <title>Rooftop Buckets</title>
+</head>
+<body>
+  <canvas id="game" aria-label="Basketball court"></canvas>
+
+  <div id="hud" hidden>
+    <div class="stat"><span>Score</span><b id="score">0</b></div>
+    <div class="stat"><span>Time</span><b id="clock">60</b></div>
+    <div class="stat"><span>Streak</span><b id="mult">x1</b></div>
+    <div class="stat"><span>Best</span><b id="best">0</b></div>
+    <button id="pause">Pause</button>
+    <button id="mute">Sound on</button>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="controls" hidden>
+    <div id="meter" title="Power"><div id="meter-fill"></div><div id="meter-sweet"></div></div>
+    <div id="aim" title="Aim"><div id="aim-mark"></div></div>
+    <p>Swipe up to shoot · Keys: arrows set aim and power, Space shoots</p>
+  </div>
+
+  <section id="menu" class="panel">
+    <h1>Rooftop<br /><em>Buckets</em></h1>
+    <p>Sixty seconds. One hoop. Sink shots in a row to multiply your points; the last ten seconds count double.</p>
+    <button id="play">Start shooting</button>
+    <p class="small">Swipe up to shoot, or use arrows and Space. P pauses, M mutes.</p>
+  </section>
+  <section id="paused" class="panel" hidden>
+    <h2>Paused</h2>
+    <button id="resume">Resume</button>
+  </section>
+  <section id="over" class="panel" hidden>
+    <h2>Buzzer!</h2>
+    <p class="final" id="final">0</p>
+    <p id="summary"></p>
+    <button id="again">Play again</button>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
