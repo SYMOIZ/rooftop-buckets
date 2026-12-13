@@ -1,35 +1,19 @@
-// Synthesised sound effects (Web Audio), so the game ships no audio files.
-let ctx;
+let context;
 let muted = false;
-
+export const setMuted = (value) => { muted = value; };
 export function unlock() {
-  ctx ??= new (window.AudioContext || window.webkitAudioContext)();
-  if (ctx.state === 'suspended') ctx.resume();
+  context ??= new (window.AudioContext || window.webkitAudioContext)();
+  context.resume();
 }
-
-export function toggleMute() {
-  muted = !muted;
-  return muted;
-}
-
-function tone(freq, dur, type = 'sine', vol = 0.15, delay = 0) {
-  if (!ctx || muted) return;
-  const t = ctx.currentTime + delay;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+export function tone(freq, duration = 0.14, type = 'sine', volume = 0.14) {
+  if (!context || muted) return;
+  const osc = context.createOscillator();
+  const gain = context.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(freq, t);
-  gain.gain.setValueAtTime(vol, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(t);
-  osc.stop(t + dur);
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(volume, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+  osc.connect(gain).connect(context.destination);
+  osc.start();
+  osc.stop(context.currentTime + duration);
 }
-
-export const sfx = {
-  rim: () => tone(520, 0.25, 'square', 0.08),
-  board: () => tone(170, 0.15, 'triangle', 0.2),
-  floor: () => tone(90, 0.12, 'sine', 0.25),
-  score: () => [660, 880, 1175].forEach((f, i) => tone(f, 0.18, 'triangle', 0.15, i * 0.07)),
-  buzzer: () => tone(150, 0.9, 'sawtooth', 0.14),
-};

@@ -1,43 +1,32 @@
 # Rooftop Buckets
 
-A 60-second 3D basketball shootout on a city rooftop at dusk. It runs in the browser on desktop and phone.
+Sink baskets before the clock runs out. From level 4 the hoop slides, faster each level. It runs in the browser on desktop and phone.
 
 **Play it: https://rooftop-buckets.vercel.app**
 
-![A swish on the rooftop court](screenshots/desktop-swish.jpg)
+![Rooftop Buckets gameplay](screenshots/desktop-play.png)
 
 ## Features
 
-- Swipe or keyboard shooting with rim and backboard physics
-- Nine shooting spots; the camera moves to each one
-- Streak multiplier up to x4, long-range and swish bonuses
-- Double points in the last ten seconds
-- Pause, mute and a best score saved in your browser
+- 20 levels, each faster or harder, with 1 to 3 stars
+- Clearing a level moves you straight to the next one, announced by a banner at the top
+- Three colour themes: one free, two unlocked with stars
+- Level map, pause, sound setting; progress saved in your browser
 - Art and sound generated in code, with no asset downloads
 
-## How to play
+## Controls
 
-| Action | Touch / mouse | Keyboard |
+| Touch / mouse | Keyboard | Pause |
 | --- | --- | --- |
-| Shoot | Swipe or drag up | Space |
-| Aim | Drift left or right while swiping | Left / Right arrows |
-| Power | Length of the swipe (a quarter of the screen is ideal) | Up / Down arrows |
-| Pause | Pause button | P or Esc |
-| Mute | Sound button | M |
-
-A basket is worth 2 points, or 3 from long range, plus 1 for a swish. Every three makes in a row raise the multiplier.
+| Swipe up (a quarter of the screen is a perfect shot) | Space (perfect-strength straight shot) | P or Esc |
 
 ## Screenshots
 
-| Menu | Paused |
-| --- | --- |
-| ![Main menu](screenshots/desktop-menu.jpg) | ![Pause screen](screenshots/desktop-paused.jpg) |
+| Home | Level map | Playing | Level up |
+| --- | --- | --- | --- |
+| <img src="screenshots/phone-home.png" width="200" alt="Home"> | <img src="screenshots/phone-levels.png" width="200" alt="Level map"> | <img src="screenshots/phone-play.png" width="200" alt="Playing"> | <img src="screenshots/phone-levelup.png" width="200" alt="Level up banner"> |
 
-| Phone menu | Phone gameplay | Game over |
-| --- | --- | --- |
-| <img src="screenshots/mobile-menu.png" width="240" alt="Menu on a phone-sized screen"> | <img src="screenshots/mobile-gameplay.png" width="240" alt="Gameplay on a phone-sized screen"> | <img src="screenshots/mobile-game-over.png" width="240" alt="Final score screen"> |
-
-Desktop images were captured from the live site. Phone-sized and game-over images were captured from the production build in an emulated mobile browser.
+Captured from the production build in Google Chrome.
 
 ## Technology
 
@@ -57,7 +46,7 @@ npm run dev
 ## Test, build and deploy
 
 ```bash
-npm test          # physics and scoring tests
+npm test          # rules, and that all 20 levels can be won
 npm run build     # output in dist/
 npm run preview   # serve the build locally
 ```
